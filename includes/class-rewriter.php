@@ -21,6 +21,17 @@ final class Lean_Images_Rewriter {
 		if (isset($_GET['lean']) && $_GET['lean'] === 'off') return; // сравнение «до/после»
 		if (!apply_filters('lean_images_rewrite_enabled', true)) return;
 		ob_start([__CLASS__, 'buffer']);
+		add_action('wp_head', [__CLASS__, 'gallery_css'], 99);
+	}
+
+	/**
+	 * <picture> внутри галереи WordPress с обрезкой (.is-cropped) не растягивается на клетку:
+	 * горизонтальные фото висят с пустотой. Возвращаем растяжку. Отключить: фильтр lean_images_gallery_css → false.
+	 */
+	public static function gallery_css() {
+		if (!apply_filters('lean_images_gallery_css', true)) return;
+		echo '<style id="lean-images-gallery">.wp-block-gallery.is-cropped .wp-block-image picture{flex:1 0 0%;display:flex;width:100%;min-height:0}'
+			. '.wp-block-gallery.is-cropped .wp-block-image picture img{width:100%;height:100%;object-fit:cover}</style>' . "\n";
 	}
 
 	public static function buffer($html) {
@@ -169,6 +180,9 @@ final class Lean_Images_Rewriter {
 		$up_path = (string) wp_parse_url($up['baseurl'], PHP_URL_PATH);
 		if ($up_path !== '' && strpos($path, trailingslashit($up_path)) === 0) {
 			$abs = $up['basedir'] . substr($path, strlen($up_path));
+		} elseif (!empty($host) && !in_array($host, array_slice($own, 0, 2), true) && strpos($path, '/uploads/') === 0) {
+			// Зеркало uploads на CDN/S3 из «Своих доменов»: https://cdn.example.com/uploads/ГГГГ/ММ/файл → локальная папка uploads.
+			$abs = $up['basedir'] . substr($path, strlen('/uploads'));
 		} else {
 			$site_path = untrailingslashit((string) wp_parse_url(site_url(), PHP_URL_PATH));
 			if ($site_path !== '' && strpos($path, $site_path . '/') === 0) $path = substr($path, strlen($site_path));

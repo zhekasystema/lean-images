@@ -26,6 +26,8 @@
 - Подменяются только картинки, для которых файлы уже готовы. Остальные выводятся как есть и встают в очередь.
 - Степень сжатия: пресеты 90, 80, 72, 60 или своё значение («Настройки → Картинки»).
 - Обрабатывает медиатеку и дополнительные папки, например `images/` после переноса сайта с другой CMS.
+- Понимает картинки с CDN или S3-зеркала: добавьте домен в «Свои домены», и адреса вида `https://cdn.example.com/uploads/…` будут сопоставлены с локальной папкой uploads.
+- Галереи WordPress с обрезкой (`.is-cropped`) остаются ровными: плагин добавляет пару CSS-правил для `<picture>` (отключить — фильтр `lean_images_gallery_css`).
 
 ### Требования
 
@@ -60,6 +62,11 @@ wp lean-images file wp-content/uploads/2026/10/foto.jpg
 
 Удаляются настройки, очередь и счётчики. Готовые файлы в `uploads/lean-images` остаются, их можно удалить вручную.
 
+### История версий
+
+- **1.1.0** — картинки с CDN/S3-зеркала uploads; исправлена обрезка галерей WordPress с `<picture>`.
+- **1.0.0** — первая версия.
+
 ### Лицензия
 
 [GPL-2.0-or-later](LICENSE) © 2026 Evgeny Fed
@@ -75,6 +82,8 @@ wp lean-images file wp-content/uploads/2026/10/foto.jpg
 - Only images whose files are ready are rewritten; the rest are queued.
 - Quality presets 90 / 80 / 72 / 60 or a custom value (Settings → Картинки).
 - Processes the media library and extra folders (e.g. `images/` after migrating from another CMS).
+- Works with a CDN/S3 mirror of uploads: add its host to the extra hosts setting and `https://cdn.example.com/uploads/…` maps to local files.
+- Keeps cropped WordPress galleries (`.is-cropped`) tidy with a tiny CSS fix for `<picture>` (filter `lean_images_gallery_css`).
 - WP-CLI: `wp lean-images status | run | file`, resumable; or batch button / WP-Cron in the admin.
 - Theme hooks: `lean_images_html`, `lean_images_rewrite_enabled`, `lean_images_sizes`; opt out with `data-lean="off"` or class `lean-off`; compare with `?lean=off`.
 

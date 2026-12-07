@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lean Images
  * Description: Лёгкие картинки без потери вида: WebP (и при желании AVIF) в нескольких ширинах рядом с оригиналом, вывод через &lt;picture&gt; + srcset. Оригиналы не трогаются. Степень сжатия настраивается.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Evgeny Fed
@@ -14,7 +14,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('LEAN_IMAGES_VERSION', '1.0.0');
+define('LEAN_IMAGES_VERSION', '1.1.0');
 define('LEAN_IMAGES_FILE', __FILE__);
 define('LEAN_IMAGES_DIR', __DIR__);
 
