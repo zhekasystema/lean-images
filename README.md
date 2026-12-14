@@ -69,7 +69,7 @@ wp lean-images file wp-content/uploads/2026/10/foto.jpg
 
 ### Лицензия
 
-[GPL-2.0-or-later](LICENSE) © 2026 Evgeny Fed
+[GPL-2.0-or-later](LICENSE) © 2026 Евгений Федь
 
 ---
 
@@ -95,4 +95,4 @@ Download the zip from [Releases](https://github.com/zhekasystema/lean-images/rel
 
 ### License
 
-[GPL-2.0-or-later](LICENSE) © 2026 Evgeny Fed
+[GPL-2.0-or-later](LICENSE) © 2026 Евгений Федь
