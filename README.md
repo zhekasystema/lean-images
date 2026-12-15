@@ -35,7 +35,7 @@ PHP 7.4+, WordPress 6.0+, Imagick или GD с поддержкой WebP. Для
 
 ### Установка
 
-1. Скачайте zip из [Releases](https://github.com/zhekasystema/lean-images/releases) и установите через «Плагины → Добавить новый → Загрузить», или скопируйте папку `lean-images` в `wp-content/plugins/`.
+1. Скачайте zip из [Releases](https://github.com/zhekasystema/wp-lean-images/releases) и установите через «Плагины → Добавить новый → Загрузить», или скопируйте папку `lean-images` в `wp-content/plugins/`.
 2. Активируйте и выберите степень сжатия в «Настройки → Картинки».
 3. Обработайте существующие картинки: WP-CLI, кнопка «Обработать пачку» или фоновая обработка через WP-Cron.
 
@@ -91,7 +91,7 @@ Requires PHP 7.4+, WordPress 6.0+, Imagick or GD with WebP (AVIF needs Imagick w
 
 ### Installation
 
-Download the zip from [Releases](https://github.com/zhekasystema/lean-images/releases) and upload it in Plugins → Add New, or copy the `lean-images` folder to `wp-content/plugins/`, then activate.
+Download the zip from [Releases](https://github.com/zhekasystema/wp-lean-images/releases) and upload it in Plugins → Add New, or copy the `lean-images` folder to `wp-content/plugins/`, then activate.
 
 ### License
 
